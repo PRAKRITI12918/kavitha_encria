@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Storage (unused Day 1)
+uploads/
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

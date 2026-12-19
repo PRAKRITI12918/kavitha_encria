@@ -1,0 +1,17 @@
+TOPIC: {{topic}}
+
+WHAT THE AUTHOR ALREADY KNOWS:
+{{userBackground}}
+
+AUTHOR ROUGH NOTES & CAPTURED THOUGHTS:
+{{roughNotes}}
+
+RETRIEVED SOURCES:
+{{sourcesBlock}}
+
+INSTRUCTIONS:
+1. Write a concise executive summary synthesizing what the sources agree on.
+2. Propose a clear, natural blog title in "recommendedTitle".
+3. Extract 4 to 8 verified, high-signal technical findings into "keyFindings". Each finding must have a unique short id (e.g. "f1", "f2"), a factual "statement", exact "sourceIds" copied only from the <untrusted_source> id attributes above, and a brief supporting "quoteOrContext".
+4. Propose 3 to 6 structured "outlineSections" ({heading, goal, keyPoints, sourceIds}) suited for a beginner-friendly yet professional technical article.
+5. List any contradictions, missing details, or claims needing verification in "gapsAndOpenQuestions".

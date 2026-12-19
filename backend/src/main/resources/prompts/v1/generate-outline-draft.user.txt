@@ -1,0 +1,25 @@
+TOPIC: {{topic}}
+
+AUTHOR STYLE & VOICE DIRECTIVES:
+{{styleDirectives}}
+
+APPROVED RESEARCH BRIEF:
+Recommended title: {{recommendedTitle}}
+Executive summary: {{executiveSummary}}
+Verified key findings:
+{{verifiedFindingsBlock}}
+
+Approved outline:
+{{outlineBlock}}
+
+REFERENCE SOURCES (for accurate details and examples only):
+{{sourcesBlock}}
+
+ADDITIONAL FOCUS FOR THIS DRAFT:
+{{customFocusNotes}}
+
+INSTRUCTIONS:
+1. Produce a compelling final "title" (max 180 chars) unless the author override takes precedence.
+2. Write 1 to 2 welcoming, concrete opening paragraphs in "introParagraphs".
+3. Follow the approved outline in "sections". Each section uses "headingLevel" 2 (or 3 for subsections), a clear "heading", rich educational "blocks" (paragraphs, bullet/ordered lists, practical code blocks with language tags, blockquotes for key takeaways), and valid "sourceIds" referencing only real source ids from the brief.
+4. Keep every block well-formed JSON: for "paragraph" and "blockquote" set "text"; for "codeBlock" set "language" and "text"; for "bulletList" and "orderedList" set "items".

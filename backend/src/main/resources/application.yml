@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: quillora
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/quillora?serverSelectionTimeoutMS=3000}
+
+server:
+  port: ${SERVER_PORT:8080}
+  address: 127.0.0.1
+
+quillora:
+  ai:
+    daily-cap-usd: ${QUILLORA_AI_DAILY_CAP_USD:2.00}
+    max-run-cost-usd: ${QUILLORA_AI_MAX_RUN_COST_USD:0.25}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-4.1-mini}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      timeout-seconds: 45
+      input-cost-per-1m-tokens: 0.40
+      output-cost-per-1m-tokens: 1.60
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-sonnet-4-20250514}
+      base-url: https://api.anthropic.com/v1
+      timeout-seconds: 45
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      base-url: https://generativelanguage.googleapis.com/v1beta
+      timeout-seconds: 45
+  search:
+    tavily:
+      api-key: ${TAVILY_API_KEY:}
+      base-url: ${TAVILY_BASE_URL:https://api.tavily.com}
+      search-depth: ${TAVILY_SEARCH_DEPTH:basic}
+      timeout-seconds: 15
+      max-results-per-query: 5
+    google:
+      api-key: ${GOOGLE_SEARCH_API_KEY:}
+      engine-id: ${GOOGLE_SEARCH_ENGINE_ID:}
+      base-url: https://www.googleapis.com/customsearch/v1
+      timeout-seconds: 12
+      max-results-per-query: 5
+  research:
+    max-search-queries: 3
+    max-sources-per-run: ${QUILLORA_RESEARCH_MAX_SOURCES:6}
+    max-source-chars: 12000
+    fetch-connect-timeout-seconds: 8
+    fetch-read-timeout-seconds: 12
+    max-fetch-bytes: 1572864
+    max-brief-output-tokens: 2500
+    max-draft-output-tokens: 4000

@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F4F5;
+  --color-ink: #0A0A0A;
+  --color-ink-muted: #4A4A4F;
+  --color-ink-subtle: #71717A;
+  --color-brand-red: #BD0000;
+  --color-brand-red-hover: #990000;
+  --color-brand-red-deep: #AA1313;
+  --color-brand-red-soft: #FEF2F2;
+  --color-border-subtle: #E5E5E5;
+  --color-border-strong: #D4D4D8;
+
+  --font-serif: "Lora", "Noto Serif Tamil", "Nirmala UI", "Latha", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", "Noto Sans Tamil", "Nirmala UI", "Latha", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAFAFA;
+    color: #0A0A0A;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: #0A0A0A;
+  }
+
+  :focus-visible {
+    outline: 2px solid #BD0000;
+    outline-offset: 2px;
+  }
+}
+
+/* Shared Kavitha editorial button & surface primitives */
+@layer components {
+  .kavitha-btn-primary {
+    background-color: #BD0000;
+    color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(189, 0, 0, 0.16);
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease;
+  }
+
+  .kavitha-btn-primary:hover:not(:disabled) {
+    background-color: #990000;
+    box-shadow: 0 4px 12px -2px rgba(189, 0, 0, 0.28);
+    transform: translateY(-0.5px);
+  }
+
+  .kavitha-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(189, 0, 0, 0.18);
+  }
+
+  .kavitha-btn-secondary {
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    border: 1px solid #E5E5E5;
+    box-shadow: 0 1px 2px rgba(10, 10, 10, 0.03);
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease;
+  }
+
+  .kavitha-btn-secondary:hover:not(:disabled) {
+    background-color: #FAFAFA;
+    border-color: #D4D4D8;
+    box-shadow: 0 2px 6px -1px rgba(10, 10, 10, 0.06);
+  }
+
+  .kavitha-input {
+    border: 1px solid #E5E5E5;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  .kavitha-input::placeholder {
+    color: #71717A;
+  }
+
+  .kavitha-input:focus {
+    border-color: #BD0000;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(189, 0, 0, 0.08);
+  }
+
+  .kavitha-card {
+    border: 1px solid #E5E5E5;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
+  }
+}
+
+@keyframes kavitha-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kavitha-page-enter {
+  animation: kavitha-page-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kavitha-page-enter {
+    animation: none !important;
+  }
+
+  .kavitha-btn-primary:hover:not(:disabled),
+  .kavitha-btn-primary:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Tiptap v3 editorial studio styles */
+.quillora-editor.tiptap {
+  font-family: var(--font-serif);
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: #0A0A0A;
+  outline: 2px solid transparent;
+  overflow-wrap: anywhere;
+  min-height: 24rem;
+}
+
+.quillora-editor.tiptap > * + * {
+  margin-top: 0.9em;
+}
+
+.quillora-editor.tiptap h1 {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.015em;
+}
+
+.quillora-editor.tiptap h2 {
+  font-size: 1.45rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+}
+
+.quillora-editor.tiptap h3 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.35em;
+}
+
+.quillora-editor.tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.quillora-editor.tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.quillora-editor.tiptap li > p {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.quillora-editor.tiptap blockquote {
+  border-left: 3px solid #BD0000;
+  padding-left: 1rem;
+  color: #4A4A4F;
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+.quillora-editor.tiptap a {
+  color: #BD0000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quillora-editor.tiptap a:hover {
+  color: #990000;
+}
+
+.quillora-editor.tiptap p.is-editor-empty:first-child::before {
+  color: #71717A;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* Cinematic Red Dot Transformation splash animations */
+@keyframes kavitha-dot-emerge {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25);
+    box-shadow: 0 0 6px 2px rgba(189, 0, 0, 0.35);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.45);
+    box-shadow: 0 0 26px 8px rgba(189, 0, 0, 0.78), 0 0 54px 16px rgba(189, 0, 0, 0.32);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+    box-shadow: 0 0 20px 6px rgba(189, 0, 0, 0.68), 0 0 42px 12px rgba(189, 0, 0, 0.24);
+  }
+}
+
+@keyframes kavitha-dot-lock {
+  0% {
+    opacity: 1;
+    left: 50%;
+    top: 50%;
+    background-color: #bd0000;
+    transform: translate(-50%, -50%) scale(1.25);
+    box-shadow: 0 0 20px 6px rgba(189, 0, 0, 0.65);
+  }
+  85% {
+    opacity: 1;
+    left: 47.67%;
+    top: 10.66%;
+    background-color: #aa1313;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 8px 2px rgba(170, 19, 19, 0.25);
+  }
+  100% {
+    opacity: 1;
+    left: 47.67%;
+    top: 10.66%;
+    background-color: #aa1313;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes kavitha-dot-detach {
+  0% {
+    opacity: 1;
+    left: 47.61%;
+    top: 9.68%;
+    background-color: #aa1313;
+    transform: translate(-50%, -50%) scale(1.025);
+    box-shadow: 0 0 0 0 rgba(189, 0, 0, 0);
+  }
+  28% {
+    opacity: 1;
+    left: 47.61%;
+    top: 9.68%;
+    background-color: #bd0000;
+    transform: translate(-50%, -50%) scale(1.32);
+    box-shadow: 0 0 18px 6px rgba(189, 0, 0, 0.65);
+  }
+  100% {
+    opacity: 1;
+    left: -18%;
+    top: 49%;
+    background-color: #bd0000;
+    transform: translate(-50%, -50%) scaleX(3.2) scaleY(0.75);
+    box-shadow: 0 0 22px 6px rgba(189, 0, 0, 0.72);
+  }
+}
+
+@keyframes kavitha-streak-sweep {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(-45vw, -50%, 0) scaleX(0.75);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(25vw, -50%, 0) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118vw, -50%, 0) scaleX(0.85);
+  }
+}
+
+@keyframes kavitha-logo1-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kavitha-logo1-hold {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes kavitha-logo1-vanish {
+  0% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes kavitha-logo2-red-wipe {
+  0% {
+    clip-path: inset(0 86% 0 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 50.5% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes kavitha-logo2-text-wipe {
+  0% {
+    clip-path: inset(0 50.5% 0 49.5%);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0 0 49.5%);
+    opacity: 1;
+  }
+}
+
+@keyframes kavitha-logo2-settle {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes kavitha-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kavitha-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.kavitha-dot-emerge {
+  left: 50%;
+  top: 50%;
+  animation: kavitha-dot-emerge 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kavitha-dot-lock {
+  animation: kavitha-dot-lock 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kavitha-dot-locked {
+  left: 47.67%;
+  top: 10.66%;
+  background-color: #aa1313;
+  transform: translate(-50%, -50%);
+}
+
+.kavitha-dot-detach {
+  animation: kavitha-dot-detach 520ms cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.kavitha-streak-sweep {
+  animation: kavitha-streak-sweep 1150ms cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+
+.kavitha-logo1-reveal {
+  animation: kavitha-logo1-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kavitha-logo1-hold {
+  animation: kavitha-logo1-hold 1900ms ease-in-out forwards;
+}
+
+.kavitha-logo1-vanish {
+  animation: kavitha-logo1-vanish 420ms ease-out forwards;
+}
+
+.kavitha-logo2-red-wipe {
+  animation: kavitha-logo2-red-wipe 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kavitha-logo2-text-wipe {
+  animation: kavitha-logo2-text-wipe 620ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+.kavitha-logo2-settle {
+  animation: kavitha-logo2-settle 2000ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kavitha-dot-emerge,
+  .kavitha-logo1-reveal,
+  .kavitha-logo1-hold,
+  .kavitha-logo2-red-wipe,
+  .kavitha-logo2-text-wipe,
+  .kavitha-logo2-settle {
+    animation: kavitha-fade-in 300ms ease-out forwards;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .kavitha-logo1-vanish {
+    animation: kavitha-fade-out 250ms ease-out forwards;
+  }
+
+  .kavitha-dot-lock {
+    left: 47.67%;
+    top: 10.66%;
+    background-color: #aa1313;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: none !important;
+    animation: kavitha-fade-in 300ms ease-out forwards;
+  }
+
+  .kavitha-dot-locked {
+    left: 47.67%;
+    top: 10.66%;
+    background-color: #aa1313;
+    transform: translate(-50%, -50%) !important;
+    opacity: 1 !important;
+  }
+
+  .kavitha-dot-detach,
+  .kavitha-streak-sweep {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
